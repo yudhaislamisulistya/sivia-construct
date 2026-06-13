@@ -1,0 +1,41 @@
+services:
+  sivia_construct_database:
+    image: postgres:15-alpine
+    container_name: sivia_construct_postgres_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      TZ: Asia/Jakarta
+    ports:
+      - "${POSTGRES_HOST_PORT}:${POSTGRES_CONTAINER_PORT}"
+    volumes:
+      - sivia_construct_postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - sivia_construct_network
+
+  sivia_construct_api:
+    image: postgrest/postgrest:latest
+    container_name: sivia_construct_postgrest_api
+    restart: unless-stopped
+    depends_on:
+      - sivia_construct_database
+    ports:
+      - "${POSTGREST_HOST_PORT}:${POSTGREST_CONTAINER_PORT}"
+    environment:
+      PGRST_DB_URI: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@sivia_construct_database:${POSTGRES_CONTAINER_PORT}/${POSTGRES_DB}
+      PGRST_DB_SCHEMA: ${PGRST_DB_SCHEMA}
+      PGRST_DB_ANON_ROLE: ${PGRST_DB_ANON_ROLE}
+      PGRST_SERVER_PORT: ${POSTGREST_CONTAINER_PORT}
+    networks:
+      - sivia_construct_network
+
+volumes:
+  sivia_construct_postgres_data:
+
+networks:
+  sivia_construct_network:
+    external: true
+
