@@ -1,0 +1,238 @@
+/* ============================================================================
+   Sivia Construct — Design Tokens
+   Raw palette + semantic theme variables (light / dark) + type + geometry.
+   ============================================================================ */
+
+:root {
+  /* ---- Raw palette (do not use directly in components; prefer semantic) ---- */
+  --construct-navy-950: #07111f;
+  --construct-navy-900: #0b1728;
+  --construct-navy-850: #0f1e34;
+  --construct-navy-800: #132742;
+  --construct-navy-700: #1b3460;
+
+  --construct-blue-800: #103a82;
+  --construct-blue-700: #174ea6;
+  --construct-blue-600: #2563eb;
+  --construct-blue-500: #3b82f6;
+  --construct-blue-400: #60a5fa;
+  --construct-blue-300: #93c5fd;
+
+  --construct-cyan-600: #0891b2;
+  --construct-cyan-500: #06b6d4;
+  --construct-cyan-400: #22d3ee;
+  --construct-cyan-300: #67e8f9;
+
+  --construct-amber-600: #d97706;
+  --construct-amber-500: #f59e0b;
+  --construct-amber-400: #fbbf24;
+
+  --construct-red-600: #dc2626;
+  --construct-red-500: #ef4444;
+  --construct-red-400: #f87171;
+
+  --construct-green-600: #16a34a;
+  --construct-green-500: #22c55e;
+  --construct-green-400: #4ade80;
+
+  --construct-violet-500: #8b5cf6;
+
+  --construct-concrete-50: #f7f8fa;
+  --construct-concrete-100: #eef1f5;
+  --construct-concrete-200: #e2e7ee;
+  --construct-concrete-300: #cdd5e0;
+
+  --construct-steel-300: #cbd5e1;
+  --construct-steel-400: #94a3b8;
+  --construct-steel-500: #64748b;
+  --construct-steel-600: #475569;
+  --construct-steel-700: #334155;
+  --construct-steel-800: #1e293b;
+  --construct-steel-900: #0f172a;
+
+  /* ---- Typography ---- */
+  --font-display: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Roboto Mono", ui-monospace, monospace;
+
+  --text-2xs: 0.6875rem;  /* 11px */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.8125rem;   /* 13px */
+  --text-base: 0.875rem;  /* 14px - default UI size, dense engineering UI */
+  --text-md: 0.9375rem;   /* 15px */
+  --text-lg: 1.0625rem;   /* 17px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+  --text-4xl: 2.25rem;    /* 36px */
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+
+  /* ---- Geometry ---- */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-full: 999px;
+
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ---- Layout metrics ---- */
+  --sidebar-width: 256px;
+  --sidebar-collapsed-width: 60px;
+  --topbar-height: 56px;
+  --bottom-panel-height: 280px;
+  --inspector-width: 320px;
+  --tree-width: 264px;
+
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-dropdown: 1000;
+  --z-overlay: 1100;
+  --z-modal: 1200;
+  --z-toast: 1300;
+  --z-command: 1400;
+
+  --transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 280ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Semantic engineering accents (theme-independent hue identity) */
+  --color-primary: var(--construct-blue-600);
+  --color-primary-strong: var(--construct-blue-700);
+  --color-analysis: var(--construct-cyan-500);
+  --color-warning: var(--construct-amber-500);
+  --color-danger: var(--construct-red-500);
+  --color-success: var(--construct-green-500);
+  --color-info: var(--construct-blue-500);
+
+  /* Design-check semantics */
+  --check-pass: var(--construct-green-500);
+  --check-warning: var(--construct-amber-500);
+  --check-fail: var(--construct-red-500);
+  --check-neutral: var(--construct-steel-400);
+}
+
+/* ============================================================================
+   LIGHT THEME (default)
+   ============================================================================ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: var(--construct-concrete-50);
+  --bg-grid: #e6ebf2;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: var(--construct-concrete-100);
+  --surface-3: var(--construct-concrete-200);
+  --surface-hover: var(--construct-concrete-100);
+  --surface-active: var(--construct-concrete-200);
+  --surface-inset: #fbfcfe;
+
+  --panel: #ffffff;
+  --panel-header: var(--construct-concrete-50);
+
+  --border: #dbe2ec;
+  --border-strong: #c2ccda;
+  --border-subtle: #eaeef4;
+
+  --text: #0e1b2e;
+  --text-strong: #07111f;
+  --text-muted: #5a6b80;
+  --text-subtle: #8a99ad;
+  --text-inverted: #f7f8fa;
+
+  --accent: var(--construct-blue-600);
+  --accent-hover: var(--construct-blue-700);
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-border: rgba(37, 99, 235, 0.35);
+  --accent-text: var(--construct-blue-700);
+
+  --analysis-soft: rgba(6, 182, 212, 0.12);
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --danger-soft: rgba(239, 68, 68, 0.12);
+  --success-soft: rgba(34, 197, 94, 0.14);
+
+  --ring: rgba(37, 99, 235, 0.45);
+  --shadow-color: 215 25% 27%;
+  --shadow-sm: 0 1px 2px hsl(var(--shadow-color) / 0.08);
+  --shadow-md: 0 2px 8px -1px hsl(var(--shadow-color) / 0.12), 0 1px 3px hsl(var(--shadow-color) / 0.08);
+  --shadow-lg: 0 12px 28px -8px hsl(var(--shadow-color) / 0.22);
+  --shadow-pop: 0 8px 24px -6px hsl(var(--shadow-color) / 0.24);
+
+  --canvas-bg: #f4f7fb;
+  --canvas-grid: #d8e1ec;
+  --canvas-grid-strong: #bccbdd;
+  --canvas-axis-x: #ef4444;
+  --canvas-axis-y: #22c55e;
+  --canvas-axis-z: #2563eb;
+}
+
+/* ============================================================================
+   DARK THEME — the engineering command center
+   ============================================================================ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: var(--construct-navy-950);
+  --bg-grid: #0e1a2c;
+  --bg-elevated: var(--construct-navy-900);
+  --surface: var(--construct-navy-900);
+  --surface-2: var(--construct-navy-850);
+  --surface-3: var(--construct-navy-800);
+  --surface-hover: rgba(255, 255, 255, 0.04);
+  --surface-active: rgba(255, 255, 255, 0.07);
+  --surface-inset: #081320;
+
+  --panel: var(--construct-navy-900);
+  --panel-header: var(--construct-navy-850);
+
+  --border: #1c2c44;
+  --border-strong: #294060;
+  --border-subtle: #142133;
+
+  --text: #dfe7f1;
+  --text-strong: #f4f8fd;
+  --text-muted: #8da3bf;
+  --text-subtle: #5f7290;
+  --text-inverted: #07111f;
+
+  --accent: var(--construct-blue-500);
+  --accent-hover: var(--construct-blue-400);
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-border: rgba(59, 130, 246, 0.4);
+  --accent-text: var(--construct-blue-300);
+
+  --analysis-soft: rgba(34, 211, 238, 0.14);
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --success-soft: rgba(34, 197, 94, 0.16);
+
+  --ring: rgba(96, 165, 250, 0.5);
+  --shadow-color: 220 60% 3%;
+  --shadow-sm: 0 1px 2px hsl(var(--shadow-color) / 0.4);
+  --shadow-md: 0 2px 10px -1px hsl(var(--shadow-color) / 0.55), 0 1px 3px hsl(var(--shadow-color) / 0.4);
+  --shadow-lg: 0 16px 40px -10px hsl(var(--shadow-color) / 0.7);
+  --shadow-pop: 0 10px 30px -6px hsl(var(--shadow-color) / 0.75);
+
+  --canvas-bg: #060f1c;
+  --canvas-grid: #11233c;
+  --canvas-grid-strong: #1c3354;
+  --canvas-axis-x: #f87171;
+  --canvas-axis-y: #4ade80;
+  --canvas-axis-z: #60a5fa;
+}

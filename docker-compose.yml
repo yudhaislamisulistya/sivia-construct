@@ -12,7 +12,14 @@ services:
       - "${POSTGRES_HOST_PORT}:${POSTGRES_CONTAINER_PORT}"
     volumes:
       - sivia_construct_postgres_data:/var/lib/postgresql/data
-      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      # Runs only on a FRESH data volume, in filename order:
+      #   01_init.sql -> 02_auth.sql -> 03_rls_fixes.sql
+      # For an already-initialised database, apply the migrations manually:
+      #   psql "$PGRST_DB_URI" -f database/migrations/001_auth.sql
+      #   psql "$PGRST_DB_URI" -f database/migrations/002_rls_fixes.sql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01_init.sql
+      - ./database/migrations/001_auth.sql:/docker-entrypoint-initdb.d/02_auth.sql
+      - ./database/migrations/002_rls_fixes.sql:/docker-entrypoint-initdb.d/03_rls_fixes.sql
     networks:
       - sivia_construct_network
 
@@ -29,6 +36,27 @@ services:
       PGRST_DB_SCHEMA: ${PGRST_DB_SCHEMA}
       PGRST_DB_ANON_ROLE: ${PGRST_DB_ANON_ROLE}
       PGRST_SERVER_PORT: ${POSTGREST_CONTAINER_PORT}
+      # MUST equal app.jwt_secret set by database/migrations/001_auth.sql.
+      PGRST_JWT_SECRET: ${PGRST_JWT_SECRET}
+    networks:
+      - sivia_construct_network
+
+  sivia_construct_frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sivia_construct_frontend
+    restart: unless-stopped
+    depends_on:
+      - sivia_construct_api
+    ports:
+      - "7000:5173"
+    # VITE_* are read from frontend/.env (baked into the image at build time).
+    # For live code reload during development, uncomment the mounts below so
+    # source edits hot-reload while keeping the container's node_modules:
+    # volumes:
+    #   - ./frontend:/app
+    #   - /app/node_modules
     networks:
       - sivia_construct_network
 

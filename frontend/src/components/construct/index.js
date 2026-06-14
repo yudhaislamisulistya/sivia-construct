@@ -1,0 +1,13 @@
+export { AppShell } from "./AppShell.jsx";
+export { Sidebar } from "./Sidebar.jsx";
+export { Topbar } from "./Topbar.jsx";
+export { CommandPalette } from "./CommandPalette.jsx";
+export { ConnectionStatus } from "./ConnectionStatus.jsx";
+export { ThemeSwitcher } from "./ThemeSwitcher.jsx";
+export { ModuleIllustration } from "./ModuleIllustration.jsx";
+export { MatrixViewer, VectorViewer } from "./MatrixViewer.jsx";
+export { DiagramChart, SeriesChart } from "./EngineeringChart.jsx";
+export { EquationBlock } from "./EquationBlock.jsx";
+export { ResultLegend, ColorScaleLegend } from "./Legend.jsx";
+export { ResultDisclaimer, DemoResultBanner, SolverUnavailableBanner, AuthRequiredBanner, Banner } from "./Banners.jsx";
+export { RunStatusBadge, RevisionBadge, NodeBadge, MemberBadge } from "./badges.jsx";

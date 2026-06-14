@@ -1,0 +1,125 @@
+/* ============================================================================
+   Sivia Construct — overlays: dialog, drawer, tooltip, menu, popover
+   ============================================================================ */
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: rgba(7, 17, 31, 0.5);
+  backdrop-filter: blur(3px);
+  animation: fade-in var(--transition-base);
+}
+[data-theme="dark"] .dialog-overlay { background: rgba(2, 6, 14, 0.62); }
+
+.dialog {
+  position: fixed;
+  z-index: var(--z-modal);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  animation: scale-in var(--transition-base);
+  overflow: hidden;
+}
+.dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+.dialog-title { font-size: var(--text-lg); font-family: var(--font-display); }
+.dialog-desc { font-size: var(--text-sm); color: var(--text-muted); margin-top: 2px; }
+.dialog-body { padding: var(--space-5); overflow-y: auto; }
+.dialog-footer {
+  display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--border);
+  background: var(--panel-header);
+}
+
+.dialog-size-lg { width: min(820px, calc(100vw - 32px)); }
+.dialog-size-xl { width: min(1080px, calc(100vw - 32px)); }
+
+/* Drawer (right side) */
+.drawer {
+  position: fixed;
+  z-index: var(--z-modal);
+  top: 0; right: 0; bottom: 0;
+  width: min(440px, calc(100vw - 40px));
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-left: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  animation: slide-in-right var(--transition-slow);
+}
+.drawer-wide { width: min(620px, calc(100vw - 40px)); }
+
+/* Tooltip */
+.tooltip-content {
+  z-index: var(--z-dropdown);
+  padding: 5px 9px;
+  background: var(--construct-navy-900);
+  color: #eaf1fb;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  box-shadow: var(--shadow-md);
+  max-width: 260px;
+  animation: fade-in var(--transition-fast);
+}
+[data-theme="light"] .tooltip-content { background: var(--construct-navy-900); color: #eaf1fb; }
+.tooltip-arrow { fill: var(--construct-navy-900); }
+
+/* Dropdown / context menu */
+.menu-content {
+  z-index: var(--z-dropdown);
+  min-width: 200px;
+  padding: 5px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
+  animation: scale-in var(--transition-fast);
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 7px 9px;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text);
+  user-select: none;
+  outline: none;
+}
+.menu-item[data-highlighted], .menu-item:hover { background: var(--surface-hover); }
+.menu-item[data-disabled] { color: var(--text-subtle); pointer-events: none; }
+.menu-item.danger { color: var(--color-danger); }
+.menu-item.danger[data-highlighted] { background: var(--danger-soft); }
+.menu-item svg { width: 15px; height: 15px; color: var(--text-muted); }
+.menu-item.danger svg { color: var(--color-danger); }
+.menu-label { padding: 6px 9px 4px; font-size: var(--text-2xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-subtle); font-weight: 700; }
+.menu-separator { height: 1px; background: var(--border); margin: 4px 0; }
+
+/* Popover */
+.popover-content {
+  z-index: var(--z-dropdown);
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
+  animation: scale-in var(--transition-fast);
+}
